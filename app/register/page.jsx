@@ -1,8 +1,6 @@
 "use client"
 
-import React from "react"
-
-import { useState } from "react"
+import React, { useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 
@@ -34,7 +32,7 @@ export default function RegisterPage() {
       }
 
       document.cookie = `token=${data.token}; path=/; max-age=86400`
-      router.push("/dashboard")
+      router.push("/login")
     } catch (err) {
       setError("An error occurred. Please try again.")
     } finally {
@@ -43,64 +41,68 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary to-secondary flex items-center justify-center p-4">
-      <div className="w-full max-w-md bg-background rounded-lg shadow-lg p-8">
+    <div className="min-h-screen bg-gradient-to-br from-purple-500 via-pink-400 to-red-400 flex items-center justify-center p-4">
+      <div className="w-full max-w-md bg-white dark:bg-gray-900 rounded-2xl shadow-2xl p-10 flex flex-col transition-all duration-300">
         <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-primary mb-2">HealthMate</h1>
-          <p className="text-muted-foreground">Create your account</p>
+          <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-2">HealthMate</h1>
+          <p className="text-gray-500 dark:text-gray-400">Create your account</p>
         </div>
 
-        <form onSubmit={handleRegister} className="space-y-4">
+        <form onSubmit={handleRegister} className="space-y-6">
           <div>
-            <label className="block text-sm font-medium mb-2">Full Name</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Full Name</label>
             <input
               type="text"
               value={name}
               onChange={(e) => setName(e.target.value)}
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="Your name"
               required
+              className="w-full px-5 py-3 border border-gray-300 dark:border-gray-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition shadow-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Email</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Email</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="your@email.com"
               required
+              className="w-full px-5 py-3 border border-gray-300 dark:border-gray-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition shadow-sm"
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-2">Password</label>
+            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">Password</label>
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-2 border border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary"
               placeholder="••••••••"
               required
+              className="w-full px-5 py-3 border border-gray-300 dark:border-gray-700 rounded-2xl focus:outline-none focus:ring-2 focus:ring-purple-500 transition shadow-sm"
             />
           </div>
 
-          {error && <div className="bg-destructive/10 text-destructive px-4 py-2 rounded-lg text-sm">{error}</div>}
+          {error && (
+            <div className="bg-red-100 text-red-700 px-4 py-2 rounded-xl text-sm border border-red-200 shadow-sm">
+              {error}
+            </div>
+          )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-primary hover:bg-primary-dark text-black font-medium py-2 rounded-lg transition disabled:opacity-50"
+            className="w-full bg-gradient-to-r from-purple-600 to-pink-500 hover:from-purple-700 hover:to-pink-600 text-white font-semibold py-3 rounded-2xl transition-all shadow-lg disabled:opacity-50"
           >
             {loading ? "Creating account..." : "Register"}
           </button>
         </form>
 
-        <p className="text-center text-muted-foreground mt-6">
+        <p className="text-center text-gray-500 dark:text-gray-400 mt-6">
           Already have an account?{" "}
-          <Link href="/login" className="text-primary hover:underline font-medium">
+          <Link href="/login" className="text-purple-600 hover:underline font-medium">
             Login here
           </Link>
         </p>
